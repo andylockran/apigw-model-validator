@@ -12,6 +12,9 @@ A simple tool for validation request payloads against AWS Api Definitions
 * [Usage](#usage)
 <!-- tocstop -->
 # Usage
+Requires Node.js 22 or later.
+For development, use Node.js 22.22.2 or later in the 22.x line, or Node.js 24.15.0 or later.
+
 <!-- usage -->
 ```sh-session
 $ npm install -g apigw-model-validator

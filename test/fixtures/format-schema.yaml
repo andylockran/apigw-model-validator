@@ -1,0 +1,9 @@
+openapi: 3.0.1
+components:
+  schemas:
+    Contact:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email

@@ -1,8 +1,15 @@
 import {expect, test} from '@oclif/test'
 
-import cmd = require('../src')
+import cmd from '../src'
 
 describe('apigw-model-validator', () => {
+  test
+  .stdout()
+  .do(() => cmd.run(['--help']))
+  .exit(0)
+  .it('shows CLI help', ctx => {
+    expect(ctx.stdout).to.contain('Validate your json object')
+  })
   test
   .stdout()
   .do(() => cmd.run(['-s', 'schema/example.yaml', '--model', 'Pet', 'examples/good-payload.json']))
@@ -14,6 +21,12 @@ describe('apigw-model-validator', () => {
   .do(() => cmd.run(['-s', 'schema/example.yaml', '--model', 'Pet', 'examples/bad-payload.json']))
   .it('runs -s schema/example.yaml -m Pet examples/bad-payload.json', ctx => {
     expect(ctx.stdout).to.contain('integer')
+  })
+  test
+  .stdout()
+  .do(() => cmd.run(['-s', 'test/fixtures/format-schema.yaml', '-m', 'Contact', 'test/fixtures/invalid-email.json']))
+  .it('rejects invalid email formats', ctx => {
+    expect(ctx.stdout).to.contain('must match format "email"')
   })
   test
   .stderr()
