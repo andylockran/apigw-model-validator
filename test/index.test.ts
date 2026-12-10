@@ -1,46 +1,43 @@
-import {expect, test} from '@oclif/test'
+import {captureOutput} from '@oclif/test'
+import assert from 'node:assert/strict'
 
 import cmd from '../src'
 
+const run = async (args: string[]) => captureOutput(async () => cmd.run(args, process.cwd()))
+
 describe('apigw-model-validator', () => {
-  test
-  .stdout()
-  .do(() => cmd.run(['--help']))
-  .exit(0)
-  .it('shows CLI help', ctx => {
-    expect(ctx.stdout).to.contain('Validate your json object')
+  it('shows CLI help', async () => {
+    const {stdout} = await run(['--help'])
+    assert.ok(stdout.includes('Validate your json object'))
   })
-  test
-  .stdout()
-  .do(() => cmd.run(['-s', 'schema/example.yaml', '--model', 'Pet', 'examples/good-payload.json']))
-  .it('runs -s schema/example.yaml -m Pet examples/good-payload.json', ctx => {
-    expect(ctx.stdout).to.contain('Payload passed validation')
+
+  it('runs -s schema/example.yaml -m Pet examples/good-payload.json', async () => {
+    const {stdout} = await run(['-s', 'schema/example.yaml', '--model', 'Pet', 'examples/good-payload.json'])
+    assert.ok(stdout.includes('Payload passed validation'))
   })
-  test
-  .stdout()
-  .do(() => cmd.run(['-s', 'schema/example.yaml', '--model', 'Pet', 'examples/bad-payload.json']))
-  .it('runs -s schema/example.yaml -m Pet examples/bad-payload.json', ctx => {
-    expect(ctx.stdout).to.contain('integer')
+
+  it('runs -s schema/example.yaml -m Pet examples/bad-payload.json', async () => {
+    const {stdout} = await run(['-s', 'schema/example.yaml', '--model', 'Pet', 'examples/bad-payload.json'])
+    assert.ok(stdout.includes('integer'))
   })
-  test
-  .stdout()
-  .do(() => cmd.run(['-s', 'test/fixtures/format-schema.yaml', '-m', 'Contact', 'test/fixtures/invalid-email.json']))
-  .it('rejects invalid email formats', ctx => {
-    expect(ctx.stdout).to.contain('must match format "email"')
+
+  it('rejects invalid email formats', async () => {
+    const {stdout} = await run(['-s', 'test/fixtures/format-schema.yaml', '-m', 'Contact', 'test/fixtures/invalid-email.json'])
+    assert.ok(stdout.includes('must match format "email"'))
   })
-  test
-  .stderr()
-  .do(() => cmd.run(['-s', 'schema/example.yaml', '--model', 'Pet', 'examples/does-not-exist-payload.json']))
-  .exit(1)
-  .it('exits with status 1 if payload is not provided')
-  test
-  .stdout()
-  .do(() => cmd.run(['-s', 'schema/example.yaml', '--model', 'Pet', '--path', '/test', 'examples/bad-payload.json']))
-  .exit(1)
-  .it('exits with status 1 if both path and model are set')
-  test
-  .stdout()
-  .do(() => cmd.run(['-s', 'schema/not-exist.yaml', '--model', 'Pet', 'examples/bad-payload.json']))
-  .exit(1)
-  .it('exits with status 1 if the schema does not exist')
+
+  it('exits with status 1 if payload is not provided', async () => {
+    const {error} = await run(['-s', 'schema/example.yaml', '--model', 'Pet', 'examples/does-not-exist-payload.json'])
+    assert.equal(error?.oclif?.exit, 1)
+  })
+
+  it('exits with status 1 if both path and model are set', async () => {
+    const {error} = await run(['-s', 'schema/example.yaml', '--model', 'Pet', '--path', '/test', 'examples/bad-payload.json'])
+    assert.equal(error?.oclif?.exit, 1)
+  })
+
+  it('exits with status 1 if the schema does not exist', async () => {
+    const {error} = await run(['-s', 'schema/not-exist.yaml', '--model', 'Pet', 'examples/bad-payload.json'])
+    assert.equal(error?.oclif?.exit, 1)
+  })
 })

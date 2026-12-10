@@ -1,4 +1,4 @@
-import {Command, flags} from '@oclif/command'
+import {Args, Command, Flags} from '@oclif/core'
 import Ajv from 'ajv-draft-04'
 import addFormats from 'ajv-formats'
 import {readFileSync} from 'fs'
@@ -27,19 +27,19 @@ class ApigwModelValidator extends Command {
 
   static flags = {
     // add --version flag to show CLI version
-    version: flags.version({char: 'v'}),
-    help: flags.help({char: 'h'}),
+    version: Flags.version({char: 'v'}),
+    help: Flags.help({char: 'h'}),
     // flag with a value (-s, --schema=VALUE)
-    schema: flags.string({char: 's', description: 'path to openapi definition'}),
+    schema: Flags.string({char: 's', description: 'path to openapi definition'}),
     // flag with a value (-m, --model=VALUE)
-    model: flags.string({char: 'm', description: 'model to validate your payload against'}),
+    model: Flags.string({char: 'm', description: 'model to validate your payload against'}),
     // flag with a value (-p, --path=VALUE)
-    path: flags.string({char: 'p', description: 'The API path to validate against (if you do not know the model)'}),
+    path: Flags.string({char: 'p', description: 'The API path to validate against (if you do not know the model)'}),
     // flag with a value (-r, --requestMethod=VALUE)
-    requestMethod: flags.string({char: 'r', description: 'The request method GET/POST to tests'}),
+    requestMethod: Flags.string({char: 'r', description: 'The request method GET/POST to tests'}),
   }
 
-  static args = [{name: 'payload'}]
+  static args = {payload: Args.string()}
 
   openapi: any | undefined
 
@@ -54,7 +54,7 @@ class ApigwModelValidator extends Command {
   });
 
   async run() {
-    const {args, flags} = this.parse(ApigwModelValidator)
+    const {args, flags} = await this.parse(ApigwModelValidator)
     if (flags.schema) this.log(`--schema is: ${flags.schema}`)
     if (flags.model) this.log(`--model is: ${flags.model}`)
     if (flags.path) this.log(`--path is: ${flags.path}`)
