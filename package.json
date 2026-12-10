@@ -8,16 +8,14 @@
   },
   "bugs": "https://github.com/andylockran/apigw-model-validator/issues",
   "devDependencies": {
-    "@oclif/dev-cli": "^1.26.0",
     "@oclif/test": "^5.0.3",
-    "@types/chai": "^4.2.17",
-    "@types/mocha": "^5.2.7",
+    "@types/mocha": "^10.0.10",
     "@types/node": "^26.6.11",
-    "chai": "^6.3.0",
     "eslint": "^10.16.0",
     "eslint-config-oclif": "^7.1.11",
     "mocha": "^12.0.3",
     "nyc": "^18.0.0",
+    "oclif": "^6.0.19",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.3"
   },
@@ -35,21 +33,23 @@
   "license": "MIT",
   "main": "lib/index.js",
   "oclif": {
-    "bin": "apigw-model-validator"
+    "bin": "apigw-model-validator",
+    "commands": {
+      "strategy": "single",
+      "target": "./lib/index.js"
+    }
   },
   "repository": "andylockran/apigw-model-validator",
   "scripts": {
     "build": "tsc -b",
     "posttest": "eslint .",
-    "prepack": "rm -rf lib && npm run build && oclif-dev readme",
+    "prepack": "rm -rf lib && npm run build && oclif readme",
     "test": "nyc --extension .ts mocha --forbid-only \"test/**/*.test.ts\"",
-    "version": "oclif-dev readme && git add README.md"
+    "version": "oclif readme && git add README.md"
   },
   "types": "lib/index.d.ts",
   "dependencies": {
-    "@oclif/command": "^1.8.0",
-    "@oclif/config": "^1.17.0",
-    "@oclif/plugin-help": "^7.0.12",
+    "@oclif/core": "^5.1.17",
     "@types/js-yaml": "^4.0.2",
     "ajv": "^8.6.2",
     "ajv-draft-04": "^1.0.0",
