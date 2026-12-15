@@ -17,7 +17,7 @@
     "nyc": "^18.0.0",
     "oclif": "^6.0.19",
     "ts-node": "^10.9.2",
-    "typescript": "^5.9.3"
+    "typescript": "^7.0.2"
   },
   "engines": {
     "node": ">=22.0.0"
